@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #1a002b, #20004b, #350060);
+    background-size: 400% 400%;
+    animation: gradientFlow 10s ease infinite;
+    color: #f1f1f1;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ===== Header ===== */
+  header {
+    background: linear-gradient(135deg, #ff00cc, #3333ff, #00eaff);
+    color: white;
+    padding: 100px 20px;
+    text-align: center;
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.5);
+    border-bottom-left-radius: 60px;
+    border-bottom-right-radius: 60px;
+    transform: perspective(900px) rotateX(5deg);
+    animation: fadeIn 1.5s ease-in-out forwards;
+  }
+
+  header h1 {
+    font-size: 3.8rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    animation: slideDown 1.2s ease;
+  }
+
+  header p {
+    font-size: 1.4rem;
+    color: #fefefe;
+    animation: fadeUp 1.2s ease;
+  }
+
+  @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+  @keyframes slideDown { from {transform: translateY(-40px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+  @keyframes fadeUp { from {transform: translateY(40px); opacity: 0;} to {transform: translateY(0); opacity: 1;} }
+
+  /* ===== Navigation ===== */
+  nav {
+    display: flex;
+    justify-content: center;
+    background: rgba(10, 10, 10, 0.9);
+    padding: 18px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 20px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 25px;
+    font-weight: 600;
+    font-size: 1.2rem;
+    position: relative;
+    transition: color 0.4s ease, transform 0.4s ease;
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 3px;
+    bottom: -5px;
+    left: 0;
+    background-color: #00eaff;
+    transition: width 0.4s;
+  }
+
+  nav a:hover {
+    color: #ff33cc;
+    transform: scale(1.2);
+  }
+
+  nav a:hover::after {
+    width: 100%;
+  }
+
+  /* ===== Sections ===== */
+  section {
+    max-width: 1150px;
+    margin: 80px auto;
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+    backdrop-filter: blur(10px);
+  }
+
+  section:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 15px 45px rgba(0, 255, 255, 0.4);
+  }
+
+  section h2 {
+    color: #00ffff;
+    font-size: 2.2rem;
+    border-left: 8px solid #ff00cc;
+    padding-left: 12px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+  }
+
+  /* ===== About Section ===== */
+  #about {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  #about p {
+    flex: 1;
+    font-size: 1.25rem;
+    text-align: justify;
+    line-height: 1.9;
+    color: #f9f9f9;
+  }
+
+  #about strong {
+    color: #00ffff;
+  }
+
+  /* ===== Education ===== */
+  .education-item {
+    background: linear-gradient(120deg, rgba(255, 0, 204, 0.3), rgba(0, 255, 255, 0.3));
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    transition: transform 0.4s ease, background 0.4s ease;
+  }
+
+  .education-item:hover {
+    background: linear-gradient(120deg, rgba(0, 255, 255, 0.5), rgba(255, 0, 255, 0.5));
+    transform: translateX(10px);
+  }
+
+  .education-item h3 {
+    color: #ff00ff;
+    margin-bottom: 8px;
+  }
+
+  /* ===== Skills ===== */
+  .skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .skill {
+    background: linear-gradient(135deg, #ff00cc, #00d4ff);
+    color: white;
+    padding: 15px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .skill:hover {
+    transform: scale(1.2);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.6);
+  }
+
+  /* ===== Contact ===== */
+  #contact p {
+    font-size: 1.15rem;
+    margin: 12px 0;
+  }
+
+  #contact a {
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+  }
+
+  #contact a:hover {
+    color: #ff00cc;
+  }
+
+  /* ===== Footer ===== */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 1.1rem;
+    background: linear-gradient(135deg, #00d4ff, #ff00cc);
+    color: white;
+    letter-spacing: 1px;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    transition: background 0.6s ease;
+  }
+
+  footer:hover {
+    background: linear-gradient(135deg, #ff00cc, #ff66c4);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 768px) {
+    #about {
+      flex-direction: column;
+      text-align: center;
+    }
+    header h1 { font-size: 2.6rem; }
+    section { padding: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Welcome To My Portfolio</h1>
+  <p>Creative Web Developer</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="about">
+  <div>
+    <h2>About Me</h2>
+    <p>
+      Hi! I’m <strong>Maryam Zeeshan</strong>, a passionate and dedicated <strong>Web Developer</strong> who thrives on transforming creative ideas into engaging, functional, and visually appealing digital experiences. 
+      With a strong foundation in <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>, I specialize in building responsive websites and intuitive user interfaces that bring both design and performance together in harmony.
+      I have a deep interest in front-end development, and emerging web technologies such as React.js and 3D web animations, which allow me to add life and movement to my projects.
+      My goal is to create impactful digital solutions that not only meet technical standards but also leave a lasting impression on users.
+    </p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="education-item">
+    <h3>Bachelor of Science in Computer Science</h3>
+    <p>
+      I am currently pursuing a Bachelor of Science in Computer Science from Women University (2023–2027), where I have developed a strong academic foundation in both theoretical and practical aspects of computing.
+      Throughout my studies, I have gained in-depth knowledge of web development, data structures, algorithms, and software engineering principles, which have strengthened my problem-solving and analytical abilities.
+      My coursework has allowed me to explore diverse fields such as front-end development, cloud computing, and database management, giving me a well-rounded understanding of how technology shapes modern digital experiences.
+    </p>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <ul>
+  <div class="skills-list">
+    <li><div class="skill">HTML5</div></li>
+    <li><div class="skill">CSS3</div></li>
+    <li><div class="skill">JavaScript</div></li>
+    <li><div class="skill">React.js</div></li>
+    <li><div class="skill">3D Web Animations</div></li>
+  </div>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: <a href="mailto:maryamzeeshan.224@gmail.com">maryamzeeshan.224@gmail.com</a></p>
+  <p>LinkedIn: <a href="#">linkedin.com/in/maryamzeeshan</a></p>
+  <p>GitHub: <a href="mailto:Maryam-123281">github.com/Maryam-123281</a></p>
+</section>
+
+
+</body>
+</html>
